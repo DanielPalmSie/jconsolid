@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for /var/www/app</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="_css/bootstrap.min.css?v=11.0.9" rel="stylesheet" type="text/css">
+  <link href="_css/nv.d3.min.css?v=11.0.9" rel="stylesheet" type="text/css">
+  <link href="_css/style.css?v=11.0.9" rel="stylesheet" type="text/css">
+  <link href="_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="index.html">/var/www/app</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Middleware/Authenticate.php.html#7">App\Http\Middleware\Authenticate</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middleware/RedirectIfAuthenticated.php.html#10">App\Http\Middleware\RedirectIfAuthenticated</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middleware/TrustHosts.php.html#7">App\Http\Middleware\TrustHosts</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#20">App\Http\Controllers\WheelOfJackpotsController</a></td><td class="text-right">36%</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#22">App\Http\Controllers\StatusController</a></td><td class="text-right">47%</td></tr>
+       <tr><td><a href="Exceptions/Handler.php.html#16">App\Exceptions\Handler</a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="Http/Controllers/JackpotController.php.html#15">App\Http\Controllers\JackpotController</a></td><td class="text-right">50%</td></tr>
+       <tr><td><a href="Console/Kernel.php.html#8">App\Console\Kernel</a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Models/WheelOfJackpot.php.html#27">App\Models\WheelOfJackpot</a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="Console/Commands/CreateClientToken.php.html#9">App\Console\Commands\CreateClientToken</a></td><td class="text-right">78%</td></tr>
+       <tr><td><a href="Services/WheelOfJackpotsService.php.html#17">App\Services\WheelOfJackpotsService</a></td><td class="text-right">81%</td></tr>
+       <tr><td><a href="Services/JackpotService.php.html#19">App\Services\JackpotService</a></td><td class="text-right">84%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#22">App\Http\Controllers\StatusController</a></td><td class="text-right">106</td></tr>
+       <tr><td><a href="Http/Middleware/RedirectIfAuthenticated.php.html#10">App\Http\Middleware\RedirectIfAuthenticated</a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#20">App\Http\Controllers\WheelOfJackpotsController</a></td><td class="text-right">19</td></tr>
+       <tr><td><a href="Services/JackpotService.php.html#19">App\Services\JackpotService</a></td><td class="text-right">15</td></tr>
+       <tr><td><a href="Http/Controllers/JackpotController.php.html#15">App\Http\Controllers\JackpotController</a></td><td class="text-right">13</td></tr>
+       <tr><td><a href="Console/Commands/CreateClientToken.php.html#9">App\Console\Commands\CreateClientToken</a></td><td class="text-right">11</td></tr>
+       <tr><td><a href="Services/WheelOfJackpotsService.php.html#17">App\Services\WheelOfJackpotsService</a></td><td class="text-right">8</td></tr>
+       <tr><td><a href="Http/Middleware/Authenticate.php.html#7">App\Http\Middleware\Authenticate</a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Models/WheelOfJackpot.php.html#27">App\Models\WheelOfJackpot</a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="Exceptions/Handler.php.html#16">App\Exceptions\Handler</a></td><td class="text-right">4</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Console/Kernel.php.html#16"><abbr title="App\Console\Kernel::schedule">schedule</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/JackpotController.php.html#66"><abbr title="App\Http\Controllers\JackpotController::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#37"><abbr title="App\Http\Controllers\StatusController::test_controllers">test_controllers</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#63"><abbr title="App\Http\Controllers\StatusController::test_models">test_models</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#131"><abbr title="App\Http\Controllers\StatusController::test_download_files">test_download_files</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#78"><abbr title="App\Http\Controllers\WheelOfJackpotsController::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middleware/Authenticate.php.html#15"><abbr title="App\Http\Middleware\Authenticate::redirectTo">redirectTo</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middleware/RedirectIfAuthenticated.php.html#20"><abbr title="App\Http\Middleware\RedirectIfAuthenticated::handle">handle</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Middleware/TrustHosts.php.html#14"><abbr title="App\Http\Middleware\TrustHosts::hosts">hosts</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Exceptions/Handler.php.html#50"><abbr title="App\Exceptions\Handler::render">render</abbr></a></td><td class="text-right">33%</td></tr>
+       <tr><td><a href="Http/Controllers/JackpotController.php.html#51"><abbr title="App\Http\Controllers\JackpotController::aggregate">aggregate</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#63"><abbr title="App\Http\Controllers\WheelOfJackpotsController::insertWheels">insertWheels</abbr></a></td><td class="text-right">60%</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#42"><abbr title="App\Http\Controllers\WheelOfJackpotsController::index">index</abbr></a></td><td class="text-right">66%</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#86"><abbr title="App\Http\Controllers\StatusController::test_db">test_db</abbr></a></td><td class="text-right">76%</td></tr>
+       <tr><td><a href="Services/WheelOfJackpotsService.php.html#28"><abbr title="App\Services\WheelOfJackpotsService::getData">getData</abbr></a></td><td class="text-right">76%</td></tr>
+       <tr><td><a href="Console/Commands/CreateClientToken.php.html#14"><abbr title="App\Console\Commands\CreateClientToken::handle">handle</abbr></a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="Models/Jackpot.php.html#103"><abbr title="App\Models\Jackpot::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="Models/WheelOfJackpot.php.html#56"><abbr title="App\Models\WheelOfJackpot::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">77%</td></tr>
+       <tr><td><a href="Services/JackpotService.php.html#72"><abbr title="App\Services\JackpotService::aggregateJackpotData">aggregateJackpotData</abbr></a></td><td class="text-right">80%</td></tr>
+       <tr><td><a href="Services/JackpotService.php.html#28"><abbr title="App\Services\JackpotService::getJackpotData">getJackpotData</abbr></a></td><td class="text-right">83%</td></tr>
+       <tr><td><a href="Services/WheelOfJackpotsService.php.html#74"><abbr title="App\Services\WheelOfJackpotsService::processJackpotData">processJackpotData</abbr></a></td><td class="text-right">83%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#37"><abbr title="App\Http\Controllers\StatusController::test_controllers">test_controllers</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#63"><abbr title="App\Http\Controllers\StatusController::test_models">test_models</abbr></a></td><td class="text-right">30</td></tr>
+       <tr><td><a href="Http/Middleware/RedirectIfAuthenticated.php.html#20"><abbr title="App\Http\Middleware\RedirectIfAuthenticated::handle">handle</abbr></a></td><td class="text-right">20</td></tr>
+       <tr><td><a href="Services/JackpotService.php.html#28"><abbr title="App\Services\JackpotService::getJackpotData">getJackpotData</abbr></a></td><td class="text-right">11</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#86"><abbr title="App\Http\Controllers\StatusController::test_db">test_db</abbr></a></td><td class="text-right">8</td></tr>
+       <tr><td><a href="Console/Commands/CreateClientToken.php.html#14"><abbr title="App\Console\Commands\CreateClientToken::handle">handle</abbr></a></td><td class="text-right">8</td></tr>
+       <tr><td><a href="Http/Controllers/JackpotController.php.html#66"><abbr title="App\Http\Controllers\JackpotController::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/StatusController.php.html#131"><abbr title="App\Http\Controllers\StatusController::test_download_files">test_download_files</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#78"><abbr title="App\Http\Controllers\WheelOfJackpotsController::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Middleware/Authenticate.php.html#15"><abbr title="App\Http\Middleware\Authenticate::redirectTo">redirectTo</abbr></a></td><td class="text-right">6</td></tr>
+       <tr><td><a href="Models/Jackpot.php.html#103"><abbr title="App\Models\Jackpot::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="Models/WheelOfJackpot.php.html#56"><abbr title="App\Models\WheelOfJackpot::runHealthCheck">runHealthCheck</abbr></a></td><td class="text-right">5</td></tr>
+       <tr><td><a href="Services/WheelOfJackpotsService.php.html#28"><abbr title="App\Services\WheelOfJackpotsService::getData">getData</abbr></a></td><td class="text-right">4</td></tr>
+       <tr><td><a href="Exceptions/Handler.php.html#50"><abbr title="App\Exceptions\Handler::render">render</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Services/JackpotService.php.html#72"><abbr title="App\Services\JackpotService::aggregateJackpotData">aggregateJackpotData</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Services/WheelOfJackpotsService.php.html#74"><abbr title="App\Services\WheelOfJackpotsService::processJackpotData">processJackpotData</abbr></a></td><td class="text-right">3</td></tr>
+       <tr><td><a href="Http/Controllers/JackpotController.php.html#51"><abbr title="App\Http\Controllers\JackpotController::aggregate">aggregate</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#63"><abbr title="App\Http\Controllers\WheelOfJackpotsController::insertWheels">insertWheels</abbr></a></td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/WheelOfJackpotsController.php.html#42"><abbr title="App\Http\Controllers\WheelOfJackpotsController::index">index</abbr></a></td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 11.0.9</a> using <a href="https://www.php.net/" target="_top">PHP 8.4.5</a> and <a href="https://phpunit.de/">PHPUnit 11.5.15</a> at Mon Jun 30 11:15:49 UTC 2025.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="_js/jquery.min.js?v=11.0.9" type="text/javascript"></script>
+  <script src="_js/d3.min.js?v=11.0.9" type="text/javascript"></script>
+  <script src="_js/nv.d3.min.js?v=11.0.9" type="text/javascript"></script>
+  <script type="text/javascript">
+$(document).ready(function() {
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#classCoverageDistribution svg')
+      .datum(getCoverageDistributionData([3,0,0,0,1,1,2,1,2,2,1,29], "Class Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.multiBarChart();
+    chart.tooltips(false)
+      .showControls(false)
+      .showLegend(false)
+      .reduceXTicks(false)
+      .staggerLabels(true)
+      .yAxis.tickFormat(d3.format('d'));
+
+    d3.select('#methodCoverageDistribution svg')
+      .datum(getCoverageDistributionData([9,0,0,0,1,0,0,3,5,3,0,75], "Method Coverage"))
+      .transition().duration(500).call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getCoverageDistributionData(data, label) {
+    var labels = [
+      '0%',
+      '0-10%',
+      '10-20%',
+      '20-30%',
+      '30-40%',
+      '40-50%',
+      '50-60%',
+      '60-70%',
+      '70-80%',
+      '80-90%',
+      '90-100%',
+      '100%'
+    ];
+    var values = [];
+    $.each(labels, function(key) {
+      values.push({x: labels[key], y: data[key]});
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Cyclomatic Complexity');
+
+    d3.select('#classComplexity svg')
+      .datum(getComplexityData([[78.26086956521739,10,"<a href=\"Console\/Commands\/CreateClientToken.php.html#9\">App\\Console\\Commands\\CreateClientToken<\/a>"],[66.66666666666666,2,"<a href=\"Console\/Kernel.php.html#8\">App\\Console\\Kernel<\/a>"],[100,1,"<a href=\"Contracts\/Constants.php.html#8\">App\\Contracts\\Constants<\/a>"],[100,1,"<a href=\"DTO\/JackpotDTO.php.html#11\">App\\DTO\\JackpotDTO<\/a>"],[100,11,"<a href=\"DTO\/RestObject.php.html#14\">App\\DTO\\RestObject<\/a>"],[50,3,"<a href=\"Exceptions\/Handler.php.html#16\">App\\Exceptions\\Handler<\/a>"],[100,1,"<a href=\"Http\/Controllers\/BlockedController.php.html#15\">App\\Http\\Controllers\\BlockedController<\/a>"],[100,0,"<a href=\"Http\/Controllers\/Controller.php.html#10\">App\\Http\\Controllers\\Controller<\/a>"],[50,7,"<a href=\"Http\/Controllers\/JackpotController.php.html#15\">App\\Http\\Controllers\\JackpotController<\/a>"],[47.61904761904761,24,"<a href=\"Http\/Controllers\/StatusController.php.html#22\">App\\Http\\Controllers\\StatusController<\/a>"],[36.36363636363637,7,"<a href=\"Http\/Controllers\/WheelOfJackpotsController.php.html#20\">App\\Http\\Controllers\\WheelOfJackpotsController<\/a>"],[100,0,"<a href=\"Http\/Kernel.php.html#7\">App\\Http\\Kernel<\/a>"],[0,2,"<a href=\"Http\/Middleware\/Authenticate.php.html#7\">App\\Http\\Middleware\\Authenticate<\/a>"],[100,0,"<a href=\"Http\/Middleware\/EncryptCookies.php.html#7\">App\\Http\\Middleware\\EncryptCookies<\/a>"],[100,1,"<a href=\"Http\/Middleware\/JsonMiddleware.php.html#7\">App\\Http\\Middleware\\JsonMiddleware<\/a>"],[100,0,"<a href=\"Http\/Middleware\/PreventRequestsDuringMaintenance.php.html#7\">App\\Http\\Middleware\\PreventRequestsDuringMaintenance<\/a>"],[0,4,"<a href=\"Http\/Middleware\/RedirectIfAuthenticated.php.html#10\">App\\Http\\Middleware\\RedirectIfAuthenticated<\/a>"],[100,0,"<a href=\"Http\/Middleware\/TrimStrings.php.html#7\">App\\Http\\Middleware\\TrimStrings<\/a>"],[0,1,"<a href=\"Http\/Middleware\/TrustHosts.php.html#7\">App\\Http\\Middleware\\TrustHosts<\/a>"],[100,0,"<a href=\"Http\/Middleware\/TrustProxies.php.html#8\">App\\Http\\Middleware\\TrustProxies<\/a>"],[100,0,"<a href=\"Http\/Middleware\/VerifyCsrfToken.php.html#7\">App\\Http\\Middleware\\VerifyCsrfToken<\/a>"],[100,4,"<a href=\"Http\/Requests\/JackpotGetRequest.php.html#22\">App\\Http\\Requests\\JackpotGetRequest<\/a>"],[100,7,"<a href=\"Http\/Requests\/JackpotPostRequest.php.html#15\">App\\Http\\Requests\\JackpotPostRequest<\/a>"],[100,4,"<a href=\"Http\/Requests\/WheelOfJackpotsGetRequest.php.html#23\">App\\Http\\Requests\\WheelOfJackpotsGetRequest<\/a>"],[100,7,"<a href=\"Http\/Requests\/WheelOfJackpotsPOSTRequest.php.html#19\">App\\Http\\Requests\\WheelOfJackpotsPOSTRequest<\/a>"],[100,2,"<a href=\"Http\/Responses\/ApiResponse.php.html#9\">App\\Http\\Responses\\ApiResponse<\/a>"],[100,0,"<a href=\"Models\/Client.php.html#9\">App\\Models\\Client<\/a>"],[93.10344827586206,14,"<a href=\"Models\/Jackpot.php.html#31\">App\\Models\\Jackpot<\/a>"],[77.77777777777779,5,"<a href=\"Models\/WheelOfJackpot.php.html#27\">App\\Models\\WheelOfJackpot<\/a>"],[100,2,"<a href=\"Providers\/AppServiceProvider.php.html#11\">App\\Providers\\AppServiceProvider<\/a>"],[100,1,"<a href=\"Providers\/AuthServiceProvider.php.html#8\">App\\Providers\\AuthServiceProvider<\/a>"],[100,1,"<a href=\"Providers\/EventServiceProvider.php.html#10\">App\\Providers\\EventServiceProvider<\/a>"],[100,3,"<a href=\"Providers\/RouteServiceProvider.php.html#11\">App\\Providers\\RouteServiceProvider<\/a>"],[100,9,"<a href=\"Providers\/ValidationProvider.php.html#17\">App\\Providers\\ValidationProvider<\/a>"],[100,8,"<a href=\"Services\/FileExistsService.php.html#15\">App\\Services\\FileExistsService<\/a>"],[84.21052631578947,15,"<a href=\"Services\/JackpotService.php.html#19\">App\\Services\\JackpotService<\/a>"],[81.57894736842105,8,"<a href=\"Services\/WheelOfJackpotsService.php.html#17\">App\\Services\\WheelOfJackpotsService<\/a>"],[100,13,"<a href=\"Validators\/BrandValidator.php.html#17\">App\\Validators\\BrandValidator<\/a>"],[100,8,"<a href=\"Validators\/CurrencyValidator.php.html#14\">App\\Validators\\CurrencyValidator<\/a>"],[100,8,"<a href=\"Validators\/WheelOfJackpotsValidator.php.html#15\">App\\Validators\\WheelOfJackpotsValidator<\/a>"],[100,2,"<a href=\"Traits\/Configurable.php.html#11\">App\\Traits\\Configurable<\/a>"],[100,3,"<a href=\"Traits\/HealthCheckHelper.php.html#13\">App\\Traits\\HealthCheckHelper<\/a>"]], 'Class Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  nv.addGraph(function() {
+    var chart = nv.models.scatterChart()
+      .showDistX(true)
+      .showDistY(true)
+      .showLegend(false)
+      .forceX([0, 100]);
+    chart.tooltipContent(function(graph) {
+      return '<p>' + graph.point.class + '</p>';
+    });
+
+    chart.xAxis.axisLabel('Code Coverage (in percent)');
+    chart.yAxis.axisLabel('Method Complexity');
+
+    d3.select('#methodComplexity svg')
+      .datum(getComplexityData([[77.27272727272727,8,"<a href=\"Console\/Commands\/CreateClientToken.php.html#14\">App\\Console\\Commands\\CreateClientToken::handle<\/a>"],[100,2,"<a href=\"Console\/Commands\/CreateClientToken.php.html#55\">App\\Console\\Commands\\CreateClientToken::isValidName<\/a>"],[0,1,"<a href=\"Console\/Kernel.php.html#16\">App\\Console\\Kernel::schedule<\/a>"],[100,1,"<a href=\"Console\/Kernel.php.html#25\">App\\Console\\Kernel::commands<\/a>"],[100,1,"<a href=\"Contracts\/Constants.php.html#16\">App\\Contracts\\Constants::formatTimestamp<\/a>"],[100,1,"<a href=\"DTO\/JackpotDTO.php.html#31\">App\\DTO\\JackpotDTO::__construct<\/a>"],[100,1,"<a href=\"DTO\/RestObject.php.html#26\">App\\DTO\\RestObject::__construct<\/a>"],[100,1,"<a href=\"DTO\/RestObject.php.html#31\">App\\DTO\\RestObject::getObj<\/a>"],[100,7,"<a href=\"DTO\/RestObject.php.html#42\">App\\DTO\\RestObject::expose<\/a>"],[100,1,"<a href=\"DTO\/RestObject.php.html#74\">App\\DTO\\RestObject::getExposedFields<\/a>"],[100,1,"<a href=\"DTO\/RestObject.php.html#85\">App\\DTO\\RestObject::create<\/a>"],[100,1,"<a href=\"Exceptions\/Handler.php.html#43\">App\\Exceptions\\Handler::register<\/a>"],[33.33333333333333,2,"<a href=\"Exceptions\/Handler.php.html#50\">App\\Exceptions\\Handler::render<\/a>"],[100,1,"<a href=\"Http\/Controllers\/BlockedController.php.html#20\">App\\Http\\Controllers\\BlockedController::index<\/a>"],[100,1,"<a href=\"Http\/Controllers\/JackpotController.php.html#26\">App\\Http\\Controllers\\JackpotController::__construct<\/a>"],[100,2,"<a href=\"Http\/Controllers\/JackpotController.php.html#37\">App\\Http\\Controllers\\JackpotController::index<\/a>"],[60,2,"<a href=\"Http\/Controllers\/JackpotController.php.html#51\">App\\Http\\Controllers\\JackpotController::aggregate<\/a>"],[0,2,"<a href=\"Http\/Controllers\/JackpotController.php.html#66\">App\\Http\\Controllers\\JackpotController::runHealthCheck<\/a>"],[100,4,"<a href=\"Http\/Controllers\/StatusController.php.html#27\">App\\Http\\Controllers\\StatusController::index<\/a>"],[0,5,"<a href=\"Http\/Controllers\/StatusController.php.html#37\">App\\Http\\Controllers\\StatusController::test_controllers<\/a>"],[0,5,"<a href=\"Http\/Controllers\/StatusController.php.html#63\">App\\Http\\Controllers\\StatusController::test_models<\/a>"],[76.19047619047619,8,"<a href=\"Http\/Controllers\/StatusController.php.html#86\">App\\Http\\Controllers\\StatusController::test_db<\/a>"],[0,2,"<a href=\"Http\/Controllers\/StatusController.php.html#131\">App\\Http\\Controllers\\StatusController::test_download_files<\/a>"],[100,1,"<a href=\"Http\/Controllers\/WheelOfJackpotsController.php.html#31\">App\\Http\\Controllers\\WheelOfJackpotsController::__construct<\/a>"],[66.66666666666666,2,"<a href=\"Http\/Controllers\/WheelOfJackpotsController.php.html#42\">App\\Http\\Controllers\\WheelOfJackpotsController::index<\/a>"],[60,2,"<a href=\"Http\/Controllers\/WheelOfJackpotsController.php.html#63\">App\\Http\\Controllers\\WheelOfJackpotsController::insertWheels<\/a>"],[0,2,"<a href=\"Http\/Controllers\/WheelOfJackpotsController.php.html#78\">App\\Http\\Controllers\\WheelOfJackpotsController::runHealthCheck<\/a>"],[0,2,"<a href=\"Http\/Middleware\/Authenticate.php.html#15\">App\\Http\\Middleware\\Authenticate::redirectTo<\/a>"],[100,1,"<a href=\"Http\/Middleware\/JsonMiddleware.php.html#9\">App\\Http\\Middleware\\JsonMiddleware::handle<\/a>"],[0,4,"<a href=\"Http\/Middleware\/RedirectIfAuthenticated.php.html#20\">App\\Http\\Middleware\\RedirectIfAuthenticated::handle<\/a>"],[0,1,"<a href=\"Http\/Middleware\/TrustHosts.php.html#14\">App\\Http\\Middleware\\TrustHosts::hosts<\/a>"],[100,1,"<a href=\"Http\/Requests\/JackpotGetRequest.php.html#30\">App\\Http\\Requests\\JackpotGetRequest::authorize<\/a>"],[100,1,"<a href=\"Http\/Requests\/JackpotGetRequest.php.html#40\">App\\Http\\Requests\\JackpotGetRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/JackpotGetRequest.php.html#56\">App\\Http\\Requests\\JackpotGetRequest::messages<\/a>"],[100,1,"<a href=\"Http\/Requests\/JackpotGetRequest.php.html#73\">App\\Http\\Requests\\JackpotGetRequest::prepareForValidation<\/a>"],[100,1,"<a href=\"Http\/Requests\/JackpotPostRequest.php.html#22\">App\\Http\\Requests\\JackpotPostRequest::authorize<\/a>"],[100,1,"<a href=\"Http\/Requests\/JackpotPostRequest.php.html#32\">App\\Http\\Requests\\JackpotPostRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/JackpotPostRequest.php.html#54\">App\\Http\\Requests\\JackpotPostRequest::messages<\/a>"],[100,4,"<a href=\"Http\/Requests\/JackpotPostRequest.php.html#85\">App\\Http\\Requests\\JackpotPostRequest::prepareForValidation<\/a>"],[100,1,"<a href=\"Http\/Requests\/WheelOfJackpotsGetRequest.php.html#31\">App\\Http\\Requests\\WheelOfJackpotsGetRequest::authorize<\/a>"],[100,1,"<a href=\"Http\/Requests\/WheelOfJackpotsGetRequest.php.html#41\">App\\Http\\Requests\\WheelOfJackpotsGetRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/WheelOfJackpotsGetRequest.php.html#56\">App\\Http\\Requests\\WheelOfJackpotsGetRequest::messages<\/a>"],[100,1,"<a href=\"Http\/Requests\/WheelOfJackpotsGetRequest.php.html#76\">App\\Http\\Requests\\WheelOfJackpotsGetRequest::prepareForValidation<\/a>"],[100,1,"<a href=\"Http\/Requests\/WheelOfJackpotsPOSTRequest.php.html#27\">App\\Http\\Requests\\WheelOfJackpotsPOSTRequest::authorize<\/a>"],[100,1,"<a href=\"Http\/Requests\/WheelOfJackpotsPOSTRequest.php.html#37\">App\\Http\\Requests\\WheelOfJackpotsPOSTRequest::rules<\/a>"],[100,1,"<a href=\"Http\/Requests\/WheelOfJackpotsPOSTRequest.php.html#56\">App\\Http\\Requests\\WheelOfJackpotsPOSTRequest::messages<\/a>"],[100,4,"<a href=\"Http\/Requests\/WheelOfJackpotsPOSTRequest.php.html#83\">App\\Http\\Requests\\WheelOfJackpotsPOSTRequest::prepareForValidation<\/a>"],[100,1,"<a href=\"Http\/Responses\/ApiResponse.php.html#17\">App\\Http\\Responses\\ApiResponse::success<\/a>"],[100,1,"<a href=\"Http\/Responses\/ApiResponse.php.html#33\">App\\Http\\Responses\\ApiResponse::error<\/a>"],[100,2,"<a href=\"Models\/Jackpot.php.html#59\">App\\Models\\Jackpot::getC2ImageUrl<\/a>"],[100,1,"<a href=\"Models\/Jackpot.php.html#67\">App\\Models\\Jackpot::getJackpotAmount<\/a>"],[100,2,"<a href=\"Models\/Jackpot.php.html#75\">App\\Models\\Jackpot::getCurrencySymbol<\/a>"],[100,1,"<a href=\"Models\/Jackpot.php.html#86\">App\\Models\\Jackpot::getUniqueHash<\/a>"],[77.77777777777779,5,"<a href=\"Models\/Jackpot.php.html#103\">App\\Models\\Jackpot::runHealthCheck<\/a>"],[100,3,"<a href=\"Models\/Jackpot.php.html#132\">App\\Models\\Jackpot::updateOrInsert<\/a>"],[77.77777777777779,5,"<a href=\"Models\/WheelOfJackpot.php.html#56\">App\\Models\\WheelOfJackpot::runHealthCheck<\/a>"],[100,1,"<a href=\"Providers\/AppServiceProvider.php.html#18\">App\\Providers\\AppServiceProvider::register<\/a>"],[100,1,"<a href=\"Providers\/AppServiceProvider.php.html#29\">App\\Providers\\AppServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/AuthServiceProvider.php.html#24\">App\\Providers\\AuthServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/EventServiceProvider.php.html#28\">App\\Providers\\EventServiceProvider::boot<\/a>"],[100,1,"<a href=\"Providers\/RouteServiceProvider.php.html#36\">App\\Providers\\RouteServiceProvider::boot<\/a>"],[100,2,"<a href=\"Providers\/RouteServiceProvider.php.html#57\">App\\Providers\\RouteServiceProvider::configureRateLimiting<\/a>"],[100,1,"<a href=\"Providers\/ValidationProvider.php.html#19\">App\\Providers\\ValidationProvider::register<\/a>"],[100,2,"<a href=\"Providers\/ValidationProvider.php.html#31\">App\\Providers\\ValidationProvider::boot<\/a>"],[100,6,"<a href=\"Providers\/ValidationProvider.php.html#44\">App\\Providers\\ValidationProvider::registerValidator<\/a>"],[100,2,"<a href=\"Services\/FileExistsService.php.html#23\">App\\Services\\FileExistsService::existsLocally<\/a>"],[100,1,"<a href=\"Services\/FileExistsService.php.html#33\">App\\Services\\FileExistsService::isInStorage<\/a>"],[100,1,"<a href=\"Services\/FileExistsService.php.html#43\">App\\Services\\FileExistsService::isInResources<\/a>"],[100,2,"<a href=\"Services\/FileExistsService.php.html#53\">App\\Services\\FileExistsService::getFileResponseCode<\/a>"],[100,2,"<a href=\"Services\/FileExistsService.php.html#78\">App\\Services\\FileExistsService::existsRemotely<\/a>"],[83.33333333333334,11,"<a href=\"Services\/JackpotService.php.html#28\">App\\Services\\JackpotService::getJackpotData<\/a>"],[80,3,"<a href=\"Services\/JackpotService.php.html#72\">App\\Services\\JackpotService::aggregateJackpotData<\/a>"],[100,1,"<a href=\"Services\/JackpotService.php.html#95\">App\\Services\\JackpotService::deleteOldJackpots<\/a>"],[76.19047619047619,4,"<a href=\"Services\/WheelOfJackpotsService.php.html#28\">App\\Services\\WheelOfJackpotsService::getData<\/a>"],[83.33333333333334,3,"<a href=\"Services\/WheelOfJackpotsService.php.html#74\">App\\Services\\WheelOfJackpotsService::processJackpotData<\/a>"],[100,1,"<a href=\"Services\/WheelOfJackpotsService.php.html#100\">App\\Services\\WheelOfJackpotsService::deleteOldJackpotData<\/a>"],[100,1,"<a href=\"Validators\/BrandValidator.php.html#27\">App\\Validators\\BrandValidator::getSupportedBrands<\/a>"],[100,1,"<a href=\"Validators\/BrandValidator.php.html#32\">App\\Validators\\BrandValidator::setSupportedBrands<\/a>"],[100,1,"<a href=\"Validators\/BrandValidator.php.html#37\">App\\Validators\\BrandValidator::validators<\/a>"],[100,2,"<a href=\"Validators\/BrandValidator.php.html#49\">App\\Validators\\BrandValidator::prepareData<\/a>"],[100,4,"<a href=\"Validators\/BrandValidator.php.html#60\">App\\Validators\\BrandValidator::message<\/a>"],[100,2,"<a href=\"Validators\/BrandValidator.php.html#78\">App\\Validators\\BrandValidator::isValidBrand<\/a>"],[100,2,"<a href=\"Validators\/BrandValidator.php.html#91\">App\\Validators\\BrandValidator::isSupportedBrand<\/a>"],[100,1,"<a href=\"Validators\/CurrencyValidator.php.html#16\">App\\Validators\\CurrencyValidator::validators<\/a>"],[100,2,"<a href=\"Validators\/CurrencyValidator.php.html#26\">App\\Validators\\CurrencyValidator::prepareData<\/a>"],[100,3,"<a href=\"Validators\/CurrencyValidator.php.html#37\">App\\Validators\\CurrencyValidator::message<\/a>"],[100,2,"<a href=\"Validators\/CurrencyValidator.php.html#55\">App\\Validators\\CurrencyValidator::validISOCurrency<\/a>"],[100,1,"<a href=\"Validators\/WheelOfJackpotsValidator.php.html#17\">App\\Validators\\WheelOfJackpotsValidator::validators<\/a>"],[100,2,"<a href=\"Validators\/WheelOfJackpotsValidator.php.html#30\">App\\Validators\\WheelOfJackpotsValidator::prepareData<\/a>"],[100,2,"<a href=\"Validators\/WheelOfJackpotsValidator.php.html#44\">App\\Validators\\WheelOfJackpotsValidator::validAlias<\/a>"],[100,3,"<a href=\"Validators\/WheelOfJackpotsValidator.php.html#56\">App\\Validators\\WheelOfJackpotsValidator::message<\/a>"],[100,1,"<a href=\"Traits\/Configurable.php.html#13\">App\\Traits\\Configurable::getConfig<\/a>"],[100,1,"<a href=\"Traits\/Configurable.php.html#23\">App\\Traits\\Configurable::setConfig<\/a>"],[100,1,"<a href=\"Traits\/HealthCheckHelper.php.html#22\">App\\Traits\\HealthCheckHelper::hasNewRecordsSince<\/a>"],[100,1,"<a href=\"Traits\/HealthCheckHelper.php.html#36\">App\\Traits\\HealthCheckHelper::hasUpdatedRecordsSince<\/a>"],[100,1,"<a href=\"Traits\/HealthCheckHelper.php.html#48\">App\\Traits\\HealthCheckHelper::hasRecords<\/a>"]], 'Method Complexity'))
+      .transition()
+      .duration(500)
+      .call(chart);
+
+    nv.utils.windowResize(chart.update);
+
+    return chart;
+  });
+
+  function getComplexityData(data, label) {
+    var values = [];
+    $.each(data, function(key) {
+      var value = Math.round(data[key][0]*100) / 100;
+      values.push({
+        x: value,
+        y: data[key][1],
+        class: data[key][2],
+        size: 0.05,
+        shape: 'diamond'
+      });
+    });
+
+    return [
+      {
+        key: label,
+        values: values,
+        color: "#4572A7"
+      }
+    ];
+  }
+});
+  </script>
+ </body>
+</html>
