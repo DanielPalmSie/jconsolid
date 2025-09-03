@@ -3,15 +3,10 @@
 use App\Http\Controllers\StatusController;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
-
-beforeEach(function () {
-    Artisan::call('migrate');
-});
 
 afterEach(function () {
     Mockery::close();

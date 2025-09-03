@@ -6,7 +6,6 @@ use App\Http\Responses\ApiResponse;
 use App\Services\WheelOfJackpotsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Tests\REST;
 use App\Http\Requests\WheelOfJackpotsPOSTRequest;
 use App\Http\Controllers\WheelOfJackpotsController;
 use App\Validators\WheelOfJackpotsValidator;
@@ -22,10 +21,11 @@ use App\Enums\WheelOfJackpotAliases;
 use App\Contracts\Constants;
 use Illuminate\Http\JsonResponse;
 
-uses(REST::class, RefreshDatabase::class, WheelOfJackpotsTestData::class);
+uses(RefreshDatabase::class, WheelOfJackpotsTestData::class);
 
 beforeEach(function () {
-    Artisan::call('migrate');
+    config()->set('wheel_of_jackpots.supported_on', ['megariches']);
+    config()->set('wheel_of_jackpot.supported_on', ['megariches']);
 
     $this->service      = Mockery::mock(WheelOfJackpotsServiceInterface::class);
     $this->controller   = Mockery::mock(new WheelOfJackpotsController($this->service));

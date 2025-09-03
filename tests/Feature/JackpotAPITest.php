@@ -13,17 +13,18 @@ use Illuminate\Http\JsonResponse;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Tests\REST;
 use App\Models\Client;
 use App\Validators\BrandValidator;
 use App\Validators\CurrencyValidator;
 use Tests\Traits\JackpotsTestData;
 use App\Contracts\Constants;
 
-uses(REST::class, RefreshDatabase::class, JackpotsTestData::class);
+uses(RefreshDatabase::class, JackpotsTestData::class);
 
 beforeEach(function () {
-    Artisan::call('migrate');
+
+    config()->set('jackpots.supported_on', ['megariches']);
+    config()->set('jackpot.supported_on', ['megariches']);
 
     $this->service      = Mockery::mock(JackpotServiceInterface::class);
     $this->controller   = Mockery::mock(new JackpotController($this->service));

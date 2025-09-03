@@ -5,13 +5,12 @@ use App\Enums\Brands;
 use App\Enums\WheelOfJackpotAliases;
 use App\Models\WheelOfJackpot;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function () {
-    Artisan::call('migrate');
+    config()->set('wheel_of_jackpots.supported_on', ['megariches']);
 });
 
 it('runHealthCheck covers all branches', function () {

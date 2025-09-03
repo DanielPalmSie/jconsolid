@@ -1,10 +1,7 @@
 <?php
 
-use Tests\TestCase;
 use Illuminate\Database\Eloquent\Model;
 use App\DTO\RestObject;
-
-uses(TestCase::class);
 
 class TestModel extends Model {
 

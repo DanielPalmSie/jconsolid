@@ -4,13 +4,8 @@ use App\DTO\RestObject;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Database\Eloquent\Model;
-use Tests\TestCase;
 
-uses(TestCase::class, RefreshDatabase::class);
-
-beforeEach(function () {
-    Artisan::call('migrate');
-});
+uses(RefreshDatabase::class);
 
 class DummyModel extends Model {
     protected $fillable = ['attr'];

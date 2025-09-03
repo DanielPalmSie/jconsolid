@@ -3,15 +3,13 @@
 use App\Models\Jackpot;
 use App\Contracts\Constants;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
 beforeEach(function () {
-    Artisan::call('migrate');
+    config()->set('jackpots.supported_on', ['megariches']);
 });
-
 it('returns correct c2 image url and jackpot amount', function () {
     $jackpot = new Jackpot(['game_img_url' => 'https://host/game_c.jpg', 'amount' => 250]);
     expect($jackpot->getC2ImageUrl())->toBe('https://host/game_c2.jpg')

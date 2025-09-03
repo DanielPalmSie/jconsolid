@@ -1,15 +1,15 @@
-FROM gitlab-registry.videoslots.com/utilities/base-php84-fpm:latest
+# Production php-fpm app
+ARG CI_REGISTRY=gitlab-registry.videoslots.com
+
+FROM ${CI_REGISTRY}/utilities/base-php84-fpm:latest@sha256:e5e53415c8a80a8b986a27d035832003faab03c0f52f7866b694fd49defa8391
 
 WORKDIR /var/www
+COPY . /var/www
+COPY .env.example .env
 
-COPY --chown=www-data:www-data . /var/www
+COPY /.docker/queue.conf /etc/supervisor/conf.d/queue.conf
 
-# Setup PHP & Laravel
-RUN apk --no-cache add build-base gcc make autoconf mysql-client linux-headers \
-    && sed -i 's/opcache.jit=tracing/opcache.jit=disable/' '/usr/local/etc/php/conf.d/php.ini' \
-    && sed -i 's/opcache.enable=1/opcache.enable=0/' '/usr/local/etc/php/conf.d/php.ini' \
-    && sed -i 's/opcache.enable_cli=1/opcache.enable_cli=0/' '/usr/local/etc/php/conf.d/php.ini' \
-    && pecl install pcov xdebug \
-    && docker-php-ext-enable pcov xdebug \
-    && composer install -n \
-    && cp -p .env.example .env
+RUN --mount=type=ssh composer install --classmap-authoritative --no-interaction --no-dev \
+    && chown -R www-data:www-data .
+
+RUN echo "* * * * * /usr/local/bin/php /var/www/artisan schedule:run >> /dev/stdout 2>&1" >> /var/spool/cron/crontabs/root

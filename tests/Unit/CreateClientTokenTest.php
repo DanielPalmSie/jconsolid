@@ -1,21 +1,17 @@
 <?php
 use App\Models\Client;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Artisan;
 use Tests\TestCase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(TestCase::class, RefreshDatabase::class);
 
-beforeEach(function () {
-	Artisan::call('migrate');
-});
 
 it('creates token for existing client', function () {
 	$client = Client::factory()->create(['name' => 'TestClient']);
 
 	$this->artisan('sanctum:create-client-token', ['name' => 'TestClient'])
 		->assertExitCode(0);
-	
+
 	$this->assertDatabaseHas('personal_access_tokens', ['tokenable_id' => $client->id]);
 	$this->assertNotNull($client->tokens()->first()->token);
 });

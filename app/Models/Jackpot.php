@@ -73,7 +73,7 @@ class Jackpot extends Model implements HealthCheck
      */
     public function getJackpotAmount(): int
     {
-        return $this->amount / 100;
+        return intdiv((int) $this->amount, 100);
     }
 
     /**

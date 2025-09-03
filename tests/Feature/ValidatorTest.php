@@ -1,12 +1,9 @@
 <?php
 
-use Tests\TestCase;
 use App\Providers\ValidationProvider;
 use App\Contracts\Validators\ValidatorInterface;
 
 beforeEach(function () {});
-
-uses(TestCase::class);
 
 // Example of bad validator
 class EmptyValidator implements ValidatorInterface {

@@ -2,10 +2,8 @@
 
 use App\Http\Controllers\BlockedController;
 use Symfony\Component\HttpFoundation\Response;
-use Tests\TestCase;
 use Illuminate\Http\JsonResponse;
 
-uses(TestCase::class);
 
 it('Blocked Home Page Access', function () {
 
