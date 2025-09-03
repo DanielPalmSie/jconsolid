@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use NumberFormatter;
+use Illuminate\Support\Carbon;
 
 /**
  * Class Jackpot
@@ -25,8 +26,8 @@ use NumberFormatter;
  * @property string $network
  * @property string $jurisdiction
  * @property string $game_img_url
- * @property string|\DateTime|null $created_at
- * @property string|\DateTime|null $updated_at
+ * @property Carbon|null $created_at
+ * @property Carbon|null $updated_at
  */
 class Jackpot extends Model implements HealthCheck
 {
@@ -52,6 +53,12 @@ class Jackpot extends Model implements HealthCheck
         'created_at',
         'updated_at'
 	];
+
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
 
     /**
      * @return string
@@ -104,7 +111,7 @@ class Jackpot extends Model implements HealthCheck
     {
         if (!static::hasRecords()) return static::class . ' does not have any records';
         try {
-            if (!static::hasUpdatedRecordsSince(new \DateTime('-6 hour'))) {
+            if (!static::hasUpdatedRecordsSince(Carbon::now()->subHours(6))) {
                 return static::class . ' did not update any records in the past 6 hours';
             }
         } catch (\Exception $e) {
@@ -119,25 +126,5 @@ class Jackpot extends Model implements HealthCheck
         }
 
         return null;
-    }
-
-    /**
-     * If an object exists that matches criteria in $search update
-     * it, else create a new one.
-     *
-     * @param array $search
-     * @param array $data
-     * @return Jackpot
-     */
-    public static function updateOrInsert(array $search, array $data): Jackpot
-    {
-        $query = static::query();
-        foreach ($search as $field => $value) $query->where($field, $value);
-        $obj = $query->first();
-
-        if (!$obj) $obj = new static();
-        $obj->fill($data)->save();
-
-        return $obj;
     }
 }

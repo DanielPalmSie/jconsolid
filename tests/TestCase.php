@@ -2,20 +2,38 @@
 
 namespace Tests;
 
-use Illuminate\Contracts\Console\Kernel;
-use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use JetBrains\PhpStorm\NoReturn;
+use PDO;
+use PDOException;
 
 abstract class TestCase extends BaseTestCase {
-    /**
-     * Creates the application.
-     *
-     * @return Application
-     */
-    public function createApplication(): Application
+
+    protected function setUp(): void
     {
-        $app = require __DIR__.'/../bootstrap/app.php';
-        $app->make(Kernel::class)->bootstrap();
-        return $app;
+        parent::setUp();
+        $this->ensureTestDatabaseExists();
+    }
+
+    #[NoReturn] protected function ensureTestDatabaseExists(): void
+    {
+        $config = config('database.connections.' . config('database.default'));
+
+        // Use root or admin-level connection (or one with privileges to create databases)
+        $database = $config['database'];
+        $config['database'] = null; // Connect to server without a specific DB
+
+        try {
+            $pdo = new PDO(
+                "{$config['driver']}:host={$config['host']};port={$config['port']}",
+                $config['username'],
+                $config['password'],
+                [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION]
+            );
+
+            $pdo->exec("CREATE DATABASE IF NOT EXISTS `$database`");
+        } catch (PDOException $e) {
+            dd($e);
+        }
     }
 }

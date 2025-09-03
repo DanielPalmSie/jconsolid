@@ -36,3 +36,8 @@ To run unit tests make sure you have xdebug installed and running and run the co
 ```shell
 vendor/bin/pest --coverage-html reports/
 ```
+
+## Using a secondary DB for tests
+Running unit tests will alter your enviroment data, thus it is recommended to run tests in a secondary database.
+To do this, simply make a copy of your `.env` file and call it `.env.testing`. In `.env.testing` change the parameter
+`DB_DATABASE` to something else. This will now run tests inside the newly specified database.

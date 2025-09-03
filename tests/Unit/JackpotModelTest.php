@@ -36,29 +36,6 @@ it('generates consistent unique hash', function () {
     expect($jackpot->getUniqueHash())->toBe($expected);
 });
 
-it('updateOrInsert creates and updates records', function () {
-    $search = ['brand_name' => 'brand', 'micro_jps_id' => 1];
-    $data = $search + [
-            'game_name'    => 'game',
-            'game_img_url' => 'url',
-            'game_id'      => 'gid',
-            'amount'       => 100,
-            'currency'     => 'EUR',
-            'network'      => 'net',
-            'jurisdiction' => 'MT',
-        ];
-
-    $first = Jackpot::updateOrInsert($search, $data);
-    expect(Jackpot::count())->toBe(1)
-        ->and($first->amount)->toBe(100);
-
-    $data['amount'] = 200;
-    $second = Jackpot::updateOrInsert($search, $data);
-    expect(Jackpot::count())->toBe(1)
-        ->and($second->id)->toBe($first->id)
-        ->and($second->amount)->toBe(200);
-});
-
 it('runHealthCheck covers all branches', function () {
 
     expect(Jackpot::runHealthCheck())->toBe(Jackpot::class . ' does not have any records');

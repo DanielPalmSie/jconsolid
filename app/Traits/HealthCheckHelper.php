@@ -3,6 +3,7 @@
 namespace App\Traits;
 
 use App\Contracts\Constants;
+use Illuminate\Support\Carbon;
 
 /**
  * Trait HealthCheckerHelper
@@ -15,11 +16,11 @@ trait HealthCheckHelper {
     /**
      * Checks if there have been new records added since $time
      *
-     * @param \DateTime $time
+     * @param Carbon $time
      * @param string $field
      * @return bool
      */
-    public static function hasNewRecordsSince(\DateTime $time, string $field = 'created_at'): bool
+    public static function hasNewRecordsSince(Carbon $time, string $field = 'created_at'): bool
     {
         return self::query()
                 ->where($field, '>', $time->format(Constants::DB_DATE_FORMAT))
@@ -29,11 +30,11 @@ trait HealthCheckHelper {
     /**
      * Checks if there have been record updates since $time
      *
-     * @param \DateTime $time
+     * @param Carbon $time
      * @param string $field
      * @return bool
      */
-    public static function hasUpdatedRecordsSince(\DateTime $time, string $field = 'updated_at'): bool
+    public static function hasUpdatedRecordsSince(Carbon $time, string $field = 'updated_at'): bool
     {
         return self::query()
                 ->where($field, '>', $time->format(Constants::DB_DATE_FORMAT))

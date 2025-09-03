@@ -65,7 +65,7 @@ class REST extends TestCase
 
         expect($response)
             ->assertStatus(422)
-            ->and($response->decodeResponseJson()['message'])
+            ->and($response->getContent())
             ->toContain($error);
     }
 
@@ -82,7 +82,7 @@ class REST extends TestCase
 
         expect($response)
             ->assertStatus(422)
-            ->and($response->decodeResponseJson()['message'])
+            ->and($response->getContent())
             ->toContain($error);
     }
 

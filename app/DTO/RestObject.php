@@ -34,6 +34,19 @@ abstract class RestObject {
     }
 
     /**
+     * Override-able function to validate the object before exposing
+     * Note: This does not get called automatically in any flow, it needs to be explicitly
+     * implemented in the services
+     *
+     * @param array|null $filters
+     * @return bool
+     */
+    public function canExpose(?array $filters = null): bool
+    {
+        return true;
+    }
+
+    /**
      * Convert this $obj to an array ready to be used as an API response
      * Calls $obj::beforeExpose & $obj::afterExpose if they exist on the model
      *

@@ -6,6 +6,7 @@ use Tests\TestCase;
 use Illuminate\Support\Facades\Artisan;
 use App\Models\WheelOfJackpot;
 use Database\Seeders\WheelOfJackpots as Seeder;
+use Illuminate\Support\Carbon;
 
 uses(TestCase::class, RefreshDatabase::class);
 
@@ -22,7 +23,7 @@ it('Trait: HealthCheckHelper', function () {
     $trait->shouldReceive("hasRecords");
 
     expect(WheelOfJackpot::hasRecords())->toBeTrue()
-        ->and(WheelOfJackpot::hasNewRecordsSince(new \DateTime('-1 hour')))->toBeTrue()
-        ->and(WheelOfJackpot::hasUpdatedRecordsSince(new \DateTime('-1 hour'), 'created_at'))->toBeTrue()
+        ->and(WheelOfJackpot::hasNewRecordsSince(Carbon::now()->subHour()))->toBeTrue()
+        ->and(WheelOfJackpot::hasUpdatedRecordsSince(Carbon::now()->subHour(), 'created_at'))->toBeTrue()
         ->and(WheelOfJackpot::runHealthCheck())->toBeNull();
 });

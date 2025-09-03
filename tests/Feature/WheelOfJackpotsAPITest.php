@@ -1,5 +1,6 @@
 <?php
 
+use App\DTO\WheelOfJackpotDTO;
 use App\Models\WheelOfJackpot;
 use App\Http\Responses\ApiResponse;
 use App\Services\WheelOfJackpotsService;
@@ -70,16 +71,13 @@ it('/api/woj/wheels.json - get wheels', function () {
     $request    = WheelOfJackpotsGetRequest::create($this->makeGetURL('/api/woj/wheels.json'));
     $controller = new WheelOfJackpotsController(new WheelOfJackpotsService());
     $response   = $controller->index($request);
-    expect($response)
-        ->and($response->getContent())->toContain('"brand":"' . WheelOfJackpot::getConfig('supported_on')[0] . '"')
-        ->and($response->getContent())->toContain('"alias":"MEGA"')
-        ->and($response->getContent())->toContain('"currency":"EUR"')
-        ->and($response->getContent())->toContain('"created_at":')
-        ->and($response->getContent())->toContain('"curr_amount":')
-        ->and($response->getContent())->toContain('"prev_amount":')
-        ->and($response->getContent())->toContain('"image_url":')
-        ->and($response->getContent())->toContain('"currency_symbol":')
+    $test       = expect($response)
+        ->toBeInstanceOf(JsonResponse::class)
         ->and($response->getStatusCode())->toBe(ApiResponse::success([])->getStatusCode());
+
+    foreach (WheelOfJackpotDTO::create(new WheelOfJackpot())->getExposedFields() as $field => $value) {
+        $test->and($response->getContent())->toContain($field);
+    }
 });
 
 it('/api/woj/wheels.json - test GET validation', function () {

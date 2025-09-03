@@ -6,6 +6,7 @@ use App\Contracts\Constants;
 use App\Contracts\Service\JackpotServiceInterface;
 use App\DTO\JackpotDTO;
 use App\Models\Jackpot;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -27,10 +28,7 @@ class JackpotService implements JackpotServiceInterface
      */
 	public function getJackpotData(array $filters = [], int $limit = 10): array
     {
-        $query = Jackpot::query()
-            ->orderByDesc('amount')
-            ->orderByDesc('updated_at')
-            ->limit(max($limit * 3, 10)); // Add a 300% buffer in-case we need have jackpots that need to be filtered out
+        $query = Jackpot::query()->orderByDesc('amount')->orderByDesc('updated_at');
 
         foreach ($filters as $field => $value) if (!empty($value)) $query->where($field, $value);
 
@@ -39,28 +37,13 @@ class JackpotService implements JackpotServiceInterface
 
         /** @var Jackpot $jackpot */
         foreach ($query->get() as $jackpot) {
-            $try    = 3;
-            $hash   = $jackpot->getUniqueHash();
+            $hash = $jackpot->getUniqueHash();
 
-            if (in_array($hash, $hashes) || empty($jackpot->getC2ImageUrl())) continue;
-
+            if (in_array($hash, $hashes)) continue;
             $hashes[] = $hash;
 
-            do {
-                $code = FileExistsService::getFileResponseCode($jackpot->getC2ImageUrl());
-                if ($code == Response::HTTP_TOO_MANY_REQUESTS) {
-                    // Hit rate limits, sleep and try again
-                    usleep(200000 * $try * 1.5);
-                    $try++;
-                } else if ($code == Response::HTTP_NOT_FOUND) {
-                    // Image doesn't exist, just move on
-                    break;
-                } else if ($code > 199 && $code < 300) {
-                    // Image exists, all good
-                    $data[] = JackpotDTO::create($jackpot)->expose();
-                    break;
-                }
-            } while ($try < 3);
+            $dto = JackpotDTO::create($jackpot);
+            if ($dto->canExpose($filters)) $data[] = $dto->expose();
 
             if (count($data) >= $limit) break;
         }
@@ -71,20 +54,14 @@ class JackpotService implements JackpotServiceInterface
 
 	public function aggregateJackpotData(array $data): void
 	{
-        try {
-            $this->deleteOldJackpots();
-        } catch (\Exception $e) {
-            error_log($e->getMessage());
-        }
-
-		foreach ($data as $item) {
-			Jackpot::updateOrInsert(
-				[
-                    'micro_jps_id'  => $item['micro_jps_id'],
-                    'brand_name'    => $item['brand_name'],
-                ], $item
-			);
-		}
+        collect($data)
+            ->map(function (array $jackpot) {
+                return $this->sanitizeInput($jackpot);
+            })
+            ->chunk(Jackpot::getConfig('insert_chunk') ?: 100)
+            ->each(function (Collection $chunk) {
+                Jackpot::upsert($chunk->toArray(), ['micro_jps_id', 'brand_name']);
+            });
 	}
 
     /**
@@ -98,5 +75,24 @@ class JackpotService implements JackpotServiceInterface
             ->orWhere('updated_at', '<', Constants::formatTimestamp(Jackpot::getConfig('expiry_time')))
             ->orWhere('created_at', null)
             ->delete();
+    }
+
+    /**
+     * @param array $item
+     * @return array
+     */
+    private function sanitizeInput(array $item): array
+    {
+        return [
+            'brand_name'    =>  empty($item['brand_name'])      ? null  : $item['brand_name'],
+            'micro_jps_id'  =>  empty($item['micro_jps_id'])    ? 0     : (int) $item['micro_jps_id'],
+            'game_img_url'  =>  empty($item['game_img_url'])    ? null  : $item['game_img_url'],
+            'game_name'     =>  empty($item['game_name'])       ? null  : $item['game_name'],
+            'amount'        =>  empty($item['amount'])          ? 0     : (int) $item['amount'],
+            'currency'      =>  empty($item['currency'])        ? null  : $item['currency'],
+            'network'       =>  empty($item['network'])         ? null  : $item['network'],
+            'game_id'       =>  empty($item['game_id'])         ? null  : $item['game_id'],
+            'jurisdiction'  => empty($item['jurisdiction'])     ? null  : $item['jurisdiction']
+        ];
     }
 }

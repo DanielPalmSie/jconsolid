@@ -4,9 +4,10 @@ namespace App\Services;
 
 use App\Contracts\Constants;
 use App\Contracts\Service\WheelOfJackpotsServiceInterface;
+use App\DTO\WheelOfJackpotDTO;
 use App\Enums\WheelOfJackpotAliases;
 use App\Models\WheelOfJackpot;
-use NumberFormatter;
+use Illuminate\Support\Collection;
 
 /**
  * Class WheelOfJackpotsService
@@ -28,25 +29,16 @@ class WheelOfJackpotsService implements WheelOfJackpotsServiceInterface
     public function getData(array $filters = []): array
     {
         if (!empty($filters['alias'])) {
-            $format = new NumberFormatter('en-US@currency=' . strtoupper($filters['currency']), NumberFormatter::CURRENCY);
-            $symbol = $format->getSymbol(NumberFormatter::CURRENCY_SYMBOL);
-
-            $wheels = WheelOfJackpot::query()
-                ->where('currency', '=', $filters['currency'])
-                ->where('brand', '=', $filters['brand'])
-                ->where('alias', '=', $filters['alias'])
+            $wheel = WheelOfJackpot::query()
+                ->where([
+                    'currency'  => $filters['currency'],
+                    'brand'     => $filters['brand'],
+                    'alias'     => $filters['alias']
+                ])
                 ->orderByDesc('created_at')
-                ->limit(1)
-                ->get()
-                ->toArray();
+                ->first();
 
-            foreach ($wheels as $i => $wheel) {
-                $wheels[$i]['curr_amount']      = number_format($wheel['curr_amount'] / 100, 2);
-                $wheels[$i]['prev_amount']      = number_format($wheel['prev_amount'] / 100, 2);
-                $wheels[$i]['currency_symbol']  = $symbol;
-            }
-
-            return $wheels;
+            return $wheel ? [WheelOfJackpotDTO::create($wheel)->expose()] : [];
         } else {
             $items = [];
 
@@ -73,23 +65,14 @@ class WheelOfJackpotsService implements WheelOfJackpotsServiceInterface
      */
     public function processJackpotData(array $items): void
     {
-        try {
-            $this->deleteOldJackpotData();
-        } catch (\Exception $e) {
-            error_log($e->getMessage());
-        }
-
-        /** @var array $item */
-        foreach ($items as $item) {
-            $wheel = new WheelOfJackpot();
-            $wheel->currency    = $item['currency'];
-            $wheel->brand       = $item['brand'];
-            $wheel->alias       = $item['alias'];
-            $wheel->prev_amount = $item['prev_amount'] ?? 0;
-            $wheel->curr_amount = $item['curr_amount'];
-            $wheel->image_url   = $item['image_url'] ?? null;
-            $wheel->save();
-        }
+        collect($items)
+            ->map(function (array $item) {
+                return $this->sanitizeInput($item);
+            })
+            ->chunk(WheelOfJackpot::getConfig('insert_chunk') ?: 100)
+            ->each(function (Collection $chunk) {
+                WheelOfJackpot::insertOrIgnore($chunk->toArray());
+            });
     }
 
     /**
@@ -104,5 +87,21 @@ class WheelOfJackpotsService implements WheelOfJackpotsServiceInterface
             '<',
             Constants::formatTimestamp(WheelOfJackpot::getConfig('expiry_time'))
         )->delete();
+    }
+
+    /**
+     * @param array $item
+     * @return array
+     */
+    private function sanitizeInput(array $item): array
+    {
+        return [
+            'alias'         => empty($item['alias'])        ? null  : $item['alias'],
+            'brand'         => empty($item['brand'])        ? null  : $item['brand'],
+            'currency'      => empty($item['currency'])     ? null  : $item['currency'],
+            'prev_amount'   => empty($item['prev_amount'])  ? 0     : (float) $item['prev_amount'],
+            'curr_amount'   => empty($item['curr_amount'])  ? 0     : (float) $item['curr_amount'],
+            'image_url'     => empty($item['image_url'])    ? null  : $item['image_url']
+        ];
     }
 }

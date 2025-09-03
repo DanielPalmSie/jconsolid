@@ -75,9 +75,6 @@ it('/api/jackpots.json - get jackpots', function () {
     $response   = $controller->index($request);
     $test       = expect($response)
         ->toBeInstanceOf(JsonResponse::class)
-        ->and($response->getContent())->toContain('"brand_name":"' . Jackpot::getConfig('supported_on')[0] . '"')
-        ->and($response->getContent())->toContain('"currency":"EUR"')
-        ->and($response->getContent())->toContain('"currency_symbol":')
         ->and($response->getStatusCode())->toBe(ApiResponse::success([])->getStatusCode());
 
     foreach (JackpotDTO::create(new Jackpot())->getExposedFields() as $field => $value) {

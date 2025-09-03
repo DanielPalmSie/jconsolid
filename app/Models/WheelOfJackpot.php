@@ -9,6 +9,8 @@ use App\Traits\HealthCheckHelper;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Carbon;
+use NumberFormatter;
 
 /**
  * Class WheelOfJackpot
@@ -49,6 +51,12 @@ class WheelOfJackpot extends Model implements HealthCheck
 		'image_url'
 	];
 
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+
     /**
      * @see HealthCheck::runHealthCheck()
      * @return string|null
@@ -58,7 +66,7 @@ class WheelOfJackpot extends Model implements HealthCheck
         if (!static::hasRecords()) return static::class . ' does not have any records';
 
         try {
-            if (!static::hasNewRecordsSince(new \DateTime('-1 hour'))) {
+            if (!static::hasNewRecordsSince(Carbon::now()->subHour())) {
                 return static::class . ' did not create new records in the past hour';
             }
         } catch (\Exception $e) {
@@ -73,5 +81,32 @@ class WheelOfJackpot extends Model implements HealthCheck
         }
 
         return null;
+    }
+
+    /**
+     * @return string
+     */
+    public function getCurrencySymbol(): string
+    {
+        if (empty($this->currency)) return '';
+
+        $format = new NumberFormatter('en-US@currency=' . strtoupper($this->currency), NumberFormatter::CURRENCY);
+        return $format->getSymbol(NumberFormatter::CURRENCY_SYMBOL);
+    }
+
+    /**
+     * @return string
+     */
+    public function getFormattedCurrAmount(): string
+    {
+        return number_format($this->curr_amount / 100, 2);
+    }
+
+    /**
+     * @return string
+     */
+    public function getFormattedPrevAmount(): string
+    {
+        return number_format($this->prev_amount / 100, 2);
     }
 }
